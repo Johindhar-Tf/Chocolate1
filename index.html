@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CACAO — Pure Dark Chocolate</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Loader -->
+  <div id="loader">
+    <div class="loader-brand">CACAO</div>
+    <div class="loader-track">
+      <div id="loader-bar"></div>
+    </div>
+    <div id="loader-percent">0%</div>
+  </div>
+
+  <!-- Fixed Header -->
+  <header class="site-header">
+    <nav>
+      <span class="nav-logo">CACAO</span>
+      <ul class="nav-links">
+        <li><a href="#">Origin</a></li>
+        <li><a href="#">Craft</a></li>
+        <li><a href="#">Reserve</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Standalone -->
+  <section class="hero-standalone" id="hero">
+    <div class="hero-inner">
+      <span class="section-label">The Experience</span>
+      <h1 class="hero-heading">
+        <span class="word">Pure</span>
+        <em class="word">Dark</em>
+        <span class="word">Obsession</span>
+      </h1>
+      <p class="hero-tagline">Where texture meets desire.</p>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-arrow">↓</div>
+    </div>
+  </section>
+
+  <!-- Canvas (fixed, full viewport) -->
+  <div class="canvas-wrap" id="canvas-wrap">
+    <canvas id="canvas"></canvas>
+  </div>
+
+  <!-- Dark Overlay (fixed, for stats section) -->
+  <div id="dark-overlay"></div>
+
+  <!-- Horizontal Marquee -->
+  <div class="marquee-wrap" id="marquee" data-scroll-speed="-25">
+    <div class="marquee-text">POUR &nbsp;·&nbsp; TEMPER &nbsp;·&nbsp; FLOW &nbsp;·&nbsp; RITUAL &nbsp;·&nbsp; DARK &nbsp;·&nbsp; PURE &nbsp;·&nbsp; OBSESSION &nbsp;·&nbsp; POUR &nbsp;·&nbsp; TEMPER &nbsp;·&nbsp; FLOW &nbsp;·&nbsp; RITUAL &nbsp;·&nbsp; DARK &nbsp;·&nbsp; PURE &nbsp;·&nbsp;</div>
+  </div>
+
+  <!-- Scroll Container (900vh spacer — drives all scroll logic) -->
+  <div id="scroll-container">
+
+    <!-- 001 Origin — slide-left -->
+    <section class="scroll-section section-content align-left"
+             data-enter="8" data-leave="24" data-animation="slide-left">
+      <div class="section-inner">
+        <span class="section-label">001 / Origin</span>
+        <h2 class="section-heading">Born<br>from<br>Darkness</h2>
+        <p class="section-body">Sourced from single-origin cacao grown in mineral-rich volcanic soil. Each pour is a ritual — deliberate, unhurried, pure.</p>
+      </div>
+    </section>
+
+    <!-- 002 Craft — fade-up -->
+    <section class="scroll-section section-content align-right"
+             data-enter="26" data-leave="42" data-animation="fade-up">
+      <div class="section-inner">
+        <span class="section-label">002 / Craft</span>
+        <h2 class="section-heading">Tempered<br>by Hand</h2>
+        <p class="section-body">Every batch coaxed through precise temperature curves. The cascade, the pour, the set — controlled chaos in its most beautiful form.</p>
+      </div>
+    </section>
+
+    <!-- 003 Texture — rotate-in -->
+    <section class="scroll-section section-content align-left"
+             data-enter="44" data-leave="60" data-animation="rotate-in">
+      <div class="section-inner">
+        <span class="section-label">003 / Texture</span>
+        <h2 class="section-heading">Fluid<br>Precision</h2>
+        <p class="section-body">Viscosity engineered, not left to chance. The splash is never accidental — it is choreographed. Every drop intentional.</p>
+      </div>
+    </section>
+
+    <!-- Stats — stagger-up (dark overlay active here) -->
+    <section class="scroll-section section-stats"
+             data-enter="62" data-leave="78" data-animation="stagger-up">
+      <div class="stats-grid">
+        <div class="stat">
+          <div class="stat-value-wrap">
+            <span class="stat-number" data-value="72" data-decimals="0">0</span>
+            <span class="stat-suffix">%</span>
+          </div>
+          <span class="stat-label">Cacao content</span>
+        </div>
+        <div class="stat">
+          <div class="stat-value-wrap">
+            <span class="stat-number" data-value="31" data-decimals="0">0</span>
+            <span class="stat-suffix">°C</span>
+          </div>
+          <span class="stat-label">Temper temperature</span>
+        </div>
+        <div class="stat">
+          <div class="stat-value-wrap">
+            <span class="stat-number" data-value="48" data-decimals="0">0</span>
+            <span class="stat-suffix">hrs</span>
+          </div>
+          <span class="stat-label">Conching time</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA — clip-reveal, persists -->
+    <section class="scroll-section section-cta align-right"
+             data-enter="82" data-leave="100" data-animation="clip-reveal" data-persist="true">
+      <div class="section-inner">
+        <span class="section-label">004 / Reserve</span>
+        <h2 class="section-heading">Taste the<br>Process</h2>
+        <p class="section-body">Limited batches. No compromises. Pure dark chocolate — made for those who know the difference.</p>
+        <a href="#" class="cta-button">Reserve a Batch</a>
+      </div>
+    </section>
+
+  </div><!-- /scroll-container -->
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/ScrollTrigger.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
